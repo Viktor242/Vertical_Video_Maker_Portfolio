@@ -1,0 +1,11 @@
+body {
+    background: radial-gradient(circle at top, #222 0, #000 60%);
+}
+
+.card {
+    border-radius: 18px;
+}
+
+.btn-primary {
+    font-weight: 600;
+}

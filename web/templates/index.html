@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card bg-secondary shadow-lg border-0">
+            <div class="card-body p-4">
+                <h3 class="card-title mb-3 text-center">Собери вертикальное видео</h3>
+                <p class="text-muted text-center mb-4">
+                    Загрузите изображения, добавьте аудио или TTS, выберите параметры — и получите ролик для Reels / Shorts / Stories.
+                </p>
+
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+
+                <form method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Изображения (JPG/PNG)</label>
+                        <input class="form-control" type="file" name="images" accept=".jpg,.jpeg,.png" multiple required>
+                        <div class="form-text text-light">Можно выбрать сразу несколько файлов.</div>
+                    </div>
+
+                    <hr class="border-light">
+
+                    <div class="mb-2">
+                        <label class="form-label">Аудио</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="audio_mode" id="audio_mode_none" value="none" checked>
+                        <label class="form-check-label" for="audio_mode_none">
+                            Без аудио
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="audio_mode" id="audio_mode_file" value="file">
+                        <label class="form-check-label" for="audio_mode_file">
+                            Загрузить аудиофайл (MP3/WAV)
+                        </label>
+                    </div>
+                    <div class="mb-3">
+                        <input class="form-control" type="file" name="audio" accept=".mp3,.wav">
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="audio_mode" id="audio_mode_tts" value="tts">
+                        <label class="form-check-label" for="audio_mode_tts">
+                            Сгенерировать озвучку из текста (TTS)
+                        </label>
+                    </div>
+                    <div class="mb-3">
+                        <textarea
+                            class="form-control"
+                            name="tts_text"
+                            rows="3"
+                            placeholder="Введите текст для озвучки, если выбран режим TTS"
+                        ></textarea>
+                    </div>
+
+                    <hr class="border-light">
+
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label">FPS</label>
+                            <input class="form-control" type="number" name="fps" value="30" min="24" max="60">
+                        </div>
+                        <div class="col">
+                            <label class="form-label">Длительность кадра, сек</label>
+                            <input class="form-control" type="number" step="0.1" name="duration" value="4.0" min="0.5">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Фон</label>
+                        <select class="form-select" name="bg_color">
+                            <option value="black" selected>Чёрный</option>
+                            <option value="white">Белый</option>
+                        </select>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="enable_transitions" id="enable_transitions" checked>
+                        <label class="form-check-label" for="enable_transitions">
+                            Плавные переходы между слайдами
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Сформировать видео
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
